@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, Любимая!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #ffe6ea 0%, #ffc2d1 50%, #ffb3c6 100%);
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .flower {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 0;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 700px;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d6d;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        h2 {
+            font-family: 'Pacifico', cursive;
+            color: #ff6b8a;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+            margin-bottom: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.25);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff8fa3 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Pacifico', cursive;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Игра с сердечками */
+        #game-area {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(180deg, #fff0f3 0%, #ffe5ec 100%);
+            border: 3px dashed #ff8fa3;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            display: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 35px;
+            user-select: none;
+            animation: floatUp linear forwards;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .heart:active {
+            transform: scale(1.3);
+        }
+
+        @keyframes floatUp {
+            from { bottom: -40px; opacity: 1; }
+            to { bottom: 370px; opacity: 0; }
+        }
+
+        .score-board {
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: #fff0f3;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Причины любви */
+        .reasons-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 100%);
+            border: 2px solid #ff8fa3;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reason-card:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff8fa3 100%);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+        }
+
+        .reason-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            transition: color 0.3s;
+            text-align: center;
+        }
+
+        .reason-card:hover .reason-title {
+            color: white;
+        }
+
+        .reason-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            font-size: 1rem;
+            color: #ff4d6d;
+            text-align: center;
+            margin-top: 0;
+            transition: all 0.5s ease;
+            line-height: 1.4;
+        }
+
+        .reason-card.active .reason-content {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 10px;
+        }
+
+        .reason-card.active {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff8fa3 100%);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+        }
+
+        .reason-card.active .reason-title {
+            color: white;
+        }
+
+        .reason-card.active .reason-content {
+            color: white;
+        }
+
+        /* Игра с котиками - Memory */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ff8fa3 0%, #ff4d6d 100%);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+            user-select: none;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            border: 3px solid #ff8fa3;
+            animation: flipCard 0.5s;
+        }
+
+        .memory-card.matched {
+            background: #d4edda;
+            border: 3px solid #28a745;
+            animation: matchPulse 0.5s;
+            cursor: default;
+        }
+
+        @keyframes flipCard {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0deg); }
+        }
+
+        @keyframes matchPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Галерея фотографий */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            padding: 10px;
+            color: #ff4d6d;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .hidden { 
+            display: none !important; 
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .card { padding: 20px; }
+            .reasons-grid { max-width: 100%; }
+            .memory-game { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .memory-card { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Блок 1: Приветствие -->
+        <div id="step-1" class="card">
+            <h1>С 8 Марта! 🌷</h1>
+            <p>Моя самая красивая, нежная и любимая!</p>
+            <p>Я подготовил для тебя маленький сюрприз. Нажми кнопку ниже, чтобы начать.</p>
+            <button class="btn" onclick="goToStep(2)">Открыть подарок 💝</button>
+        </div>
+
+        <!-- Блок 2: Причины почему я тебя люблю -->
+        <div id="step-2" class="card hidden">
+            <h2>Причины, почему я тебя люблю 💕</h2>
+            <p>Нажми на каждую карточку, чтобы узнать правду...</p>
+            <div class="reasons-grid">
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">✨ Твоя красота</div>
+                    <div class="reason-content">Ты сияешь ярче любого солнца! Твоя улыбка освещает мой каждый день.</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">💖 Твоя доброта</div>
+                    <div class="reason-content">Твоё сердце наполнено теплом, которое согревает всех вокруг.</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">🌟 Твой ум</div>
+                    <div class="reason-content">С тобой интересно говорить обо всём на свете. Ты вдохновляешь меня!</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">🤗 Твоя забота</div>
+                    <div class="reason-content">Ты всегда рядом, когда я нуждаюсь в поддержке. Это бесценно.</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">😂 Твой смех</div>
+                    <div class="reason-content">Звук твоего смеха - моя любимая мелодия в мире.</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">👑 Твоя уникальность</div>
+                    <div class="reason-content">Такой как ты нет больше никого. Ты - моё сокровище.</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">💫 Твоя нежность</div>
+                    <div class="reason-content">Твои прикосновения и слова заставляют меня чувствовать себя особенным.</div>
+                </div>
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-title">🌈 Твой оптимизм</div>
+                    <div class="reason-content">Ты видишь лучшее во всём и заражаешь этим меня.</div>
+                </div>
+            </div>
+            <button class="btn" onclick="goToStep(3)">Дальше 🎮</button>
+        </div>
+
+        <!-- Блок 3: Мини-игра "Поймай сердечко" -->
+        <div id="step-3" class="card hidden">
+            <h2>Игра 1: Поймай любовь! 💘</h2>
+            <p>Нажми "Старт" и лови сердечки! Нужно 15 очков.</p>
+            <div class="score-board">Очки: <span id="score1">0</span> / 15</div>
+            <div id="game-area"></div>
+            <button id="start-btn" class="btn" onclick="startHeartGame()">Старт ❤️</button>
+            <p id="game-msg" style="margin-top:15px; font-size: 0.95rem; color: #888;"></p>
+        </div>
+
+        <!-- Блок 4: Мини-игра "Найди пары котиков" -->
+        <div id="step-4" class="card hidden">
+            <h2>Игра 2: Найди пары котиков! 🐱</h2>
+            <p>Найди все одинаковые пары котиков. Кликай на карточки, чтобы перевернуть их!</p>
+            <div class="score-board">Пар найдено: <span id="pairsFound">0</span> / 8</div>
+            <div class="memory-game" id="memoryGame"></div>
+            <button id="startMemoryBtn" class="btn" onclick="startMemoryGame()">Начать игру 🐾</button>
+            <p id="memory-msg" style="margin-top:15px; font-size: 0.95rem; color: #888;"></p>
+        </div>
+
+        <!-- Блок 5: Галерея воспоминаний -->
+        <div id="step-5" class="card hidden">
+            <h2>Наши воспоминания 📸</h2>
+            <p>Каждое фото — это момент, который я храню в сердце...</p>
+            <div class="gallery-grid">
+                <div class="photo-frame">
+                    <img src="img/foto2.jpg" alt="Фото 1">
+                    <div class="photo-caption">Жоски диплом 💕</div>
+                </div>
+                <div class="photo-frame">
+                    <img src="img/foto1.jpg" alt="Фото 2">
+                    <div class="photo-caption">Жоски гуляем 🌍</div>
+                </div>
+                <div class="photo-frame">
+                    <img src="img/foto3.jpg" alt="Фото 3">
+                    <div class="photo-caption">Жоски валяемся 😊</div>
+                </div>
+            </div>
+            <button class="btn" onclick="goToStep(6)">К финалу 🎁</button>
+        </div>
+
+        <!-- Блок 6: Финал -->
+        <div id="step-6" class="card hidden">
+            <h1>Ты прошла всё! 🎉</h1>
+            <p>Ты собрала всю мою любовь!</p>
+            <p>Желаю тебе сиять, как солнце, цвести, как эти цветы, и быть счастливой каждый день. Я тебя очень люблю!</p>
+            <div style="font-size: 60px; margin: 25px;">🎁💐</div>
+            <p style="font-size: 1.3rem; color: #ff4d6d; font-weight: bold;">С 8 Марта, моя любимая! 💖</p>
+            <button class="btn" onclick="location.reload()">Смотреть снова 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. ФОНОВЫЕ ЦВЕТЫ ---
+        function createFlowers() {
+            const flowers = ['🌷', '💗', '🌸', '🌺', '🌼', '💖', '🌻', '🌷'];
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                flower.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(flower);
+
+                setTimeout(() => { flower.remove(); }, 8000);
+            }, 200);
+        }
+        createFlowers();
+
+        // --- 2. ПЕРЕКЛЮЧЕНИЕ ШАГОВ ---
+        function goToStep(stepNumber) {
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(card => {
+                card.classList.add('hidden');
+            });
+
+            const targetCard = document.getElementById('step-' + stepNumber);
+            if (targetCard) {
+                targetCard.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // --- 3. ПРИЧИНЫ ЛЮБВИ ---
+        function toggleReason(cardElement) {
+            cardElement.classList.toggle('active');
+        }
+
+        // --- 4. ИГРА С СЕРДЕЧКАМИ ---
+        let score1 = 0;
+        let gameInterval;
+        let isGameRunning = false;
+
+        function startHeartGame() {
+            if (isGameRunning) return;
+            
+            score1 = 0;
+            document.getElementById('score1').innerText = score1;
+            const gameArea = document.getElementById('game-area');
+            gameArea.innerHTML = '';
+            gameArea.style.display = 'block';
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('game-msg').innerText = "Лови сердечки кликом!";
+            isGameRunning = true;
+
+            gameInterval = setInterval(createHeart, 600);
+        }
+
+        function createHeart() {
+            if (!isGameRunning) return;
+            
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            
+            const gameArea = document.getElementById('game-area');
+            const maxX = gameArea.clientWidth - 50;
+            heart.style.left = Math.random() * maxX + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+
+            const clickHandler = function() {
+                if (!isGameRunning) return;
+                score1++;
+                document.getElementById('score1').innerText = score1;
+                heart.style.transform = 'scale(1.5)';
+                heart.style.opacity = '0';
+                setTimeout(() => { if(heart.parentNode) heart.remove(); }, 100);
+                
+                if (score1 >= 15) {
+                    winHeartGame();
+                }
+            };
+
+            heart.addEventListener('mousedown', clickHandler);
+            heart.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                clickHandler();
+            });
+
+            gameArea.appendChild(heart);
+
+            setTimeout(() => {
+                if (heart.parentNode && isGameRunning) heart.remove();
+            }, 5000);
+        }
+
+        function winHeartGame() {
+            isGameRunning = false;
+            clearInterval(gameInterval);
+            const gameArea = document.getElementById('game-area');
+            gameArea.innerHTML = '<div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:3rem;">Молодец! 🥰</div>';
+            document.getElementById('game-msg').innerText = "Переходим к следующей игре...";
+            
+            setTimeout(() => {
+                goToStep(4);
+            }, 2000);
+        }
+
+        // --- 5. ИГРА С КОТИКАМИ (MEMORY) - ИСПРАВЛЕНО: НЕТ ПУСТЫХ СТРОК! ---
+        const catEmojis = ['🐱', '🐈', '🐯', '😸', '🐈‍⬛', '😻', '😼', '😽'];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let canFlip = true;
+
+        function startMemoryGame() {
+            document.getElementById('startMemoryBtn').style.display = 'none';
+            document.getElementById('memory-msg').innerText = "Найди все пары!";
+            initMemoryGame();
+        }
+
+        function initMemoryGame() {
+            const gameBoard = document.getElementById('memoryGame');
+            gameBoard.innerHTML = '';
+            matchedPairs = 0;
+            flippedCards = [];
+            canFlip = true;
+            document.getElementById('pairsFound').innerText = '0';
+
+            // Создаем пары котиков (8 котиков × 2 = 16 карточек)
+            cards = [...catEmojis, ...catEmojis];
+            // Перемешиваем
+            cards.sort(() => Math.random() - 0.5);
+
+            // Создаем карточки
+            cards.forEach((cat, index) => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                card.dataset.cat = cat;
+                card.dataset.index = index;
+                card.innerHTML = ''; // Пустая закрытая карточка
+                
+                card.addEventListener('click', () => flipCard(card));
+                gameBoard.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+
+            card.classList.add('flipped');
+            card.innerHTML = card.dataset.cat;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const isMatch = card1.dataset.cat === card2.dataset.cat;
+
+            if (isMatch) {
+                setTimeout(() => {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedPairs++;
+                    document.getElementById('pairsFound').innerText = matchedPairs;
+                    flippedCards = [];
+                    canFlip = true;
+
+                    if (matchedPairs === catEmojis.length) {
+                        setTimeout(winMemoryGame, 500);
+                    }
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card1.innerHTML = '';
+                    card2.classList.remove('flipped');
+                    card2.innerHTML = '';
+                    flippedCards = [];
+                    canFlip = true;
+                }, 1000);
+            }
+        }
+
+        function winMemoryGame() {
+            document.getElementById('memory-msg').innerText = "Супер! Переходим к воспоминаниям...";
+            setTimeout(() => {
+                goToStep(5);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
